@@ -17,7 +17,7 @@ export function Hero() {
       <div className="flex flex-col items-center text-center">
         {/* Foto redonda */}
         <img
-          src="/fotoPerfil.png"
+          src="/fotoPerfil.jpg"
           alt={`Foto de ${personalInfo.name}`}
           className="h-32 w-32 rounded-full object-cover border-2 border-slate-800 shadow-lg shadow-sky-500/10 mb-6 bg-slate-900"
         />
