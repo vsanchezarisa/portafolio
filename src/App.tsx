@@ -1,10 +1,14 @@
+import { Navbar } from './components/Navbar'
+import { Hero } from './components/Hero'
+
 export function App() {
   return (
-    <main className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center">
-      <h1 className="text-3xl font-bold text-sky-400">
-        Tailwind funcionando correctamente
-      </h1>
-    </main>
+    <div className="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+      <Navbar />
+      <main>
+        <Hero />
+      </main>
+    </div>
   )
 }
 
