@@ -45,7 +45,6 @@ export function Projects() {
             </div>
 
             <div className="mt-6 pt-5 border-t border-slate-800/80 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              {/* Stack del proyecto */}
               <div className="flex flex-wrap gap-2">
                 {project.tech.map((item) => (
                   <span
@@ -57,7 +56,6 @@ export function Projects() {
                 ))}
               </div>
 
-              {/* Enlaces */}
               <div className="flex items-center gap-3 shrink-0">
                 {project.githubUrl && (
                   <a

@@ -15,7 +15,6 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
       <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        {/* Izquierda: Nombre */}
         <a
           href="#"
           className="text-base font-semibold tracking-tight text-slate-100 hover:text-sky-400 transition-colors"
@@ -24,7 +23,6 @@ export function Navbar() {
           <span className="text-sky-400">.</span>
         </a>
 
-        {/* Centro: Navegación escritorio */}
         <ul className="hidden md:flex items-center gap-8 text-sm text-slate-400">
           {navLinks.map((link) => (
             <li key={link.href}>
@@ -38,7 +36,6 @@ export function Navbar() {
           ))}
         </ul>
 
-        {/* Derecha: Botón principal de CV */}
         <div className="hidden md:block">
           <a
             href={personalInfo.cvPath}
@@ -50,7 +47,6 @@ export function Navbar() {
           </a>
         </div>
 
-        {/* Botón hamburguesa para móvil */}
         <button
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
@@ -61,7 +57,6 @@ export function Navbar() {
         </button>
       </nav>
 
-      {/* Menú desplegable en móvil */}
       {menuOpen && (
         <div className="md:hidden border-t border-slate-800 bg-slate-950 px-6 py-4">
           <ul className="flex flex-col gap-4 text-sm text-slate-300">

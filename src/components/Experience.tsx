@@ -20,7 +20,7 @@ export function Experience() {
             key={`${job.company}-${job.period}`}
             className="relative rounded-xl border border-slate-800/80 bg-slate-900/40 p-6 transition-colors hover:border-slate-700"
           >
-            {/* Punto en la línea temporal */}
+
             <span
               className={`absolute -left-[31px] sm:-left-[39px] top-7 h-3 w-3 rounded-full border-2 border-slate-950 ${
                 index === 0 ? 'bg-sky-400 ring-4 ring-sky-400/20' : 'bg-slate-600'
@@ -49,7 +49,6 @@ export function Experience() {
               </div>
             </div>
 
-            {/* Logros y responsabilidades */}
             <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-300">
               {job.highlights.map((point) => (
                 <li key={point} className="flex gap-2.5">
@@ -59,7 +58,6 @@ export function Experience() {
               ))}
             </ul>
 
-            {/* Etiquetas de tecnologías */}
             <div className="mt-5 flex flex-wrap gap-2">
               {job.tech.map((item) => (
                 <span

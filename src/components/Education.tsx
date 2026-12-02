@@ -14,7 +14,6 @@ export function Education() {
         subtitle="Estudios universitarios y formación técnica en desarrollo de software, IA y datos."
       />
 
-      {/* Listado de estudios */}
       <div className="space-y-4">
         {education.map((item) => (
           <article
@@ -53,7 +52,6 @@ export function Education() {
         ))}
       </div>
 
-      {/* Bloque de Idiomas */}
       <div className="mt-8 rounded-xl border border-slate-800/80 bg-slate-900/40 p-6">
         <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-200 mb-4">
           <Languages className="h-4 w-4 text-sky-400" />
