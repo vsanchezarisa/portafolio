@@ -1,0 +1,139 @@
+export interface ExperienceItem {
+  role: string
+  company: string
+  period: string
+  location: string
+  highlights: string[]
+  tech: string[]
+}
+
+export interface ProjectItem {
+  title: string
+  summary: string
+  problemSolved: string
+  tech: string[]
+  githubUrl?: string
+  demoUrl?: string
+  image?: string
+}
+
+export interface EducationItem {
+  degree: string
+  institution: string
+  period: string
+  level?: string
+  details?: string
+}
+
+export interface SkillGroup {
+  category: string
+  items: string[]
+}
+
+export interface LanguageItem {
+  name: string
+  level: string
+}
+
+export const personalInfo = {
+  name: 'Valentín Sánchez Arisa',
+  shortName: 'Valentín Sánchez',
+  role: 'Desarrollador de Software & Analista de Datos',
+  headline:
+    'Desarrollador de software con experiencia en entornos web y aplicaciones multiplataforma. Enfocado en construir soluciones prácticas combinando desarrollo de aplicaciones con modelos predictivos y análisis de datos.',
+  location: 'Pineda de Mar, Barcelona',
+  email: 'vsanchezarisa@gmail.com',
+  github: 'https://github.com/vsanchezarisa',
+  linkedin: 'https://www.linkedin.com/in/valentín-sánchez-arisa',
+  cvPath: '/CV-ValentinSanchez.pdf',
+}
+
+export const experience: ExperienceItem[] = [
+  {
+    role: 'Desarrollador Web',
+    company: 'Yumapol S.L.',
+    period: 'Oct 2024 - Oct 2026',
+    location: 'Mataró, España',
+    highlights: [
+      'Desarrollo y mantenimiento continuo de sitio web corporativo y tienda online basada en PrestaShop.',
+      'Programación, personalización e integración de módulos a medida con HTML5, CSS, JavaScript, PHP y MySQL.',
+      'Optimización técnica de SEO on-page (estructura, rendimiento y contenidos) y gestión de campañas de fidelización en Mailchimp.',
+    ],
+    tech: ['PrestaShop', 'PHP', 'JavaScript', 'HTML5', 'CSS', 'MySQL', 'Mailchimp'],
+  },
+  {
+    role: 'Técnico de Sistemas',
+    company: 'Hospital Sant Jaume de Calella',
+    period: 'Sep 2022 - Ene 2023',
+    location: 'Calella, España',
+    highlights: [
+      'Soporte técnico directo y resolución rápida de incidencias para personal sanitario en un entorno crítico.',
+      'Mantenimiento preventivo, reparación de hardware y gestión de equipos y sistemas.',
+    ],
+    tech: ['Soporte IT', 'Hardware', 'Sistemas', 'Redes'],
+  },
+]
+
+export const projects: ProjectItem[] = [
+  {
+    title: 'Xaubet Intelligence',
+    summary:
+      'Sistema de análisis predictivo y enriquecimiento automatizado de bases de datos impulsado por IA.',
+    problemSolved:
+      'Combina modelos de Machine Learning (XGBoost) con Modelos de Lenguaje Locales (Gemma 2) para predecir comportamientos, automatizar el análisis de datos y generar respuestas personalizadas sin depender de APIs de pago.',
+    tech: ['Python', 'XGBoost', 'Gemma 2 (LLM Local)', 'Machine Learning', 'Análisis de Datos'],
+    githubUrl: 'https://github.com/vsanchezarisa/XaubetIntelligence',
+  }
+]
+
+export const education: EducationItem[] = [
+  {
+    degree: 'Grado en Ciencia de Datos',
+    institution: 'Universidad Europea de Valencia',
+    period: 'Sep 2026 - Actualidad',
+    level: 'Nivel MEC: 6',
+    details:
+      'Estadística, álgebra lineal, análisis avanzado de datos y diseño y entrenamiento de modelos predictivos de Machine Learning e IA.',
+  },
+  {
+    degree: 'Curso de Especialización en IA y Big Data',
+    institution: 'Institut Sa Palomera, Blanes',
+    period: 'Sep 2025 - May 2026',
+    level: 'Nivel MEC: 5',
+    details:
+      'Machine Learning, procesos ETL, bases de datos SQL y NoSQL, programación aplicada con Python, cloud computing y automatización.',
+  },
+  {
+    degree: 'CFGS Desarrollo de Aplicaciones Multiplataforma (DAM)',
+    institution: 'Escola Pia Santa Anna, Mataró',
+    period: 'Sep 2023 - Jun 2025',
+    level: 'Nivel MEC: 5',
+    details:
+      'Programación orientada a objetos (Java), desarrollo web y backend (JavaScript, PHP), bases de datos y control de versiones con Git.',
+  },
+]
+
+export const languages: LanguageItem[] = [
+  { name: 'Catalán', level: 'Nativo' },
+  { name: 'Castellano', level: 'Nativo' },
+  { name: 'Inglés', level: 'B2' },
+]
+
+export const skillGroups: SkillGroup[] = [
+  {
+    category: 'Lenguajes',
+    items: ['Python', 'JavaScript', 'TypeScript', 'PHP', 'Java', 'SQL'],
+  },
+  {
+    category: 'Datos e IA',
+    items: ['Machine Learning', 'XGBoost', 'LLMs Locales (Gemma 2)', 'ETL', 'SQL / NoSQL'],
+  },
+  {
+    category: 'Desarrollo Web',
+    items: ['React', 'HTML5', 'CSS3', 'Tailwind CSS', 'PrestaShop', 'SEO Técnico'],
+  },
+  {
+    category: 'Herramientas',
+    items: ['Git', 'GitHub', 'MySQL', 'Mailchimp', 'Metodologías Ágiles'],
+  },
+]
