@@ -134,6 +134,6 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     category: 'Herramientas',
-    items: ['Git', 'GitHub', 'MySQL', 'Mailchimp', 'Metodologías Ágiles'],
+    items: ['Git', 'GitHub', 'AWS', 'Azure', 'Mailchimp'],
   },
 ]
