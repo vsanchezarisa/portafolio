@@ -111,6 +111,14 @@ export const education: EducationItem[] = [
     details:
       'Programación orientada a objetos (Java), desarrollo web y backend (JavaScript, PHP), bases de datos y control de versiones con Git.',
   },
+{
+    degree: 'CFGM Sistemas Microinformáticos y Redes (SMR)',
+    level: 'Nivel MEC: 4',
+    institution: 'Escola Freta, Calella',
+    period: 'Sep 2021 - Jun 2023',
+    details:
+      'Administración de sistemas operativos (Windows y Linux), redes locales, servicios en red, seguridad informática básica y soporte de hardware.',
+  },
 ]
 
 export const languages: LanguageItem[] = [
