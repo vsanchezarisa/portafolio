@@ -177,6 +177,43 @@
     border-color: color-mix(in oklab, var(--accent) 45%, var(--border-strong));
   }
 
+  /* Tecnología del stack: --c-light / --c-dark llegan con el color de marca ajustado */
+  .skill-tile {
+    --c: var(--c-light, var(--accent));
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.9rem;
+    border: 1px solid var(--border);
+    background: var(--surface-strong);
+    padding: 0.55rem 0.8rem 0.55rem 0.55rem;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  [data-theme="dark"] .skill-tile {
+    --c: var(--c-dark, var(--accent));
+  }
+  .skill-tile:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--c) 40%, var(--border));
+    box-shadow: 0 12px 28px -16px color-mix(in oklab, var(--c) 60%, transparent);
+  }
+  .skill-icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.7rem;
+    color: var(--c);
+    background: color-mix(in oklab, var(--c) 12%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--c) 20%, transparent);
+    transition: background-color 0.25s ease, transform 0.25s ease;
+  }
+  .skill-tile:hover .skill-icon {
+    background: color-mix(in oklab, var(--c) 20%, transparent);
+    transform: scale(1.06) rotate(-4deg);
+  }
+
   .text-gradient {
     background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 90%);
     -webkit-background-clip: text;
