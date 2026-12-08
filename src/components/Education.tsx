@@ -213,8 +213,7 @@ function PathChart({ selected, onSelect }: { selected: number; onSelect: (i: num
           const active = i === selected
           const left = xPct(s.start)
           const width = Math.max(xPct(s.end) - left, 1.2)
-          // Tramos cerca del borde derecho: la etiqueta se alinea al final para no desbordar
-          const nearEnd = left > 55
+          const bottom = rowBottom(s.levelNum)
           return (
             <div key={s.degree} className="contents">
               {s.ongoing && (
@@ -224,38 +223,42 @@ function PathChart({ selected, onSelect }: { selected: number; onSelect: (i: num
                   style={{
                     left: `${xPct(s.end)}%`,
                     right: 0,
-                    bottom: rowBottom(s.levelNum),
+                    bottom,
                     borderColor: `color-mix(in oklab, ${from} 55%, transparent)`,
                     background: `linear-gradient(90deg, color-mix(in oklab, ${to} 18%, transparent), transparent)`,
                   }}
                 />
               )}
-              <button
-                type="button"
-                onClick={() => onSelect(i)}
-                aria-pressed={active}
-                aria-label={`${s.degree}, ${s.period}`}
-                className="group absolute cursor-pointer text-left"
-                style={
-                  nearEnd
-                    ? { left: `${left}%`, right: 0, bottom: rowBottom(s.levelNum) }
-                    : { left: `${left}%`, width: `${width}%`, bottom: rowBottom(s.levelNum) }
-                }
-              >
+
+              {/* Etiqueta sobre el inicio de su barra. El espaciador encoge si la etiqueta
+                  no cabe hasta el borde derecho, así solo se desplaza lo justo. */}
+              <div className="pointer-events-none absolute inset-x-0 flex" style={{ bottom: bottom + 28 }}>
+                <span className="min-w-0 shrink" style={{ width: `${left}%` }} />
                 <span
-                  className={`absolute bottom-[28px] ${nearEnd ? 'right-0' : 'left-0'} whitespace-nowrap text-xs font-semibold transition-colors sm:text-[0.8rem] ${
-                    active ? 'text-fg' : 'text-fg-muted group-hover:text-fg'
+                  aria-hidden="true"
+                  onClick={() => onSelect(i)}
+                  className={`pointer-events-auto shrink-0 cursor-pointer whitespace-nowrap text-xs font-semibold transition-colors sm:text-[0.8rem] ${
+                    active ? 'text-fg' : 'text-fg-muted hover:text-fg'
                   }`}
                 >
                   {s.short}
                   {s.ongoing && <span className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-emerald-500 align-middle" />}
                 </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onSelect(i)}
+                aria-pressed={active}
+                aria-label={`${s.degree}, ${s.period}`}
+                className="group absolute cursor-pointer"
+                style={{ left: `${left}%`, width: `${width}%`, bottom }}
+              >
                 <span
                   className={`block h-[22px] transition-all duration-300 ${s.ongoing ? 'rounded-l-md' : 'rounded-md'} ${
                     active ? 'opacity-100' : 'opacity-35 group-hover:opacity-70'
                   }`}
                   style={{
-                    width: nearEnd ? `${(width / (100 - left)) * 100}%` : '100%',
                     background: `linear-gradient(90deg, ${from}, ${to})`,
                     boxShadow: active ? `0 8px 24px -8px ${to}` : undefined,
                   }}
