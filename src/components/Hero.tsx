@@ -1,6 +1,7 @@
 import { useRef, type CSSProperties, type PointerEvent } from 'react'
 import { ArrowDownToLine, Check, Copy, GraduationCap, Languages, MapPin, MousePointer2 } from 'lucide-react'
 import { Github, Linkedin } from './BrandIcons'
+import { Flag } from './Flag'
 import { education, languages, personalInfo } from '../data/cv'
 import { useCopy } from '../lib/effects'
 
@@ -147,7 +148,11 @@ export function Hero() {
                   <dt className="eyebrow !text-[0.65rem]">Idiomas</dt>
                   <dd className="mt-1 flex flex-wrap gap-1.5">
                     {languages.map((l) => (
-                      <span key={l.name} className="rounded-full bg-accent-soft px-2 py-0.5 text-xs text-fg">
+                      <span
+                        key={l.name}
+                        className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft py-0.5 pl-1 pr-2 text-xs text-fg"
+                      >
+                        <Flag code={l.flag} className="block h-3 w-[1.1rem] rounded-full object-cover" />
                         {l.name} <span className="text-fg-subtle">· {l.level}</span>
                       </span>
                     ))}
