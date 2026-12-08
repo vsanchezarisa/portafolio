@@ -15,6 +15,8 @@ export interface ProjectItem {
   githubUrl?: string
   demoUrl?: string
   image?: string
+  /** Pasos del flujo del proyecto, para el diagrama de la tarjeta destacada */
+  pipeline?: string[]
 }
 
 export interface EducationItem {
@@ -83,7 +85,8 @@ export const projects: ProjectItem[] = [
       'Combina modelos de Machine Learning (XGBoost) con Modelos de Lenguaje Locales (Gemma 2) para predecir comportamientos, automatizar el análisis de datos y generar respuestas personalizadas sin depender de APIs de pago.',
     tech: ['Python', 'XGBoost', 'Gemma 2 (LLM Local)', 'Machine Learning', 'Análisis de Datos'],
     githubUrl: 'https://github.com/vsanchezarisa/XaubetIntelligence',
-  }
+    pipeline: ['Base de datos', 'XGBoost', 'Gemma 2 local', 'Respuestas personalizadas'],
+  },
 ]
 
 export const education: EducationItem[] = [
@@ -111,7 +114,7 @@ export const education: EducationItem[] = [
     details:
       'Programación orientada a objetos (Java), desarrollo web y backend (JavaScript, PHP), bases de datos y control de versiones con Git.',
   },
-{
+  {
     degree: 'CFGM Sistemas Microinformáticos y Redes (SMR)',
     level: 'Nivel MEC: 4',
     institution: 'Escola Freta, Calella',

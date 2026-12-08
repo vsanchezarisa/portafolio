@@ -1,78 +1,76 @@
-import { Calendar, GraduationCap, Languages } from 'lucide-react'
+import type { CSSProperties } from 'react'
+import { Languages } from 'lucide-react'
 import { education, languages } from '../data/cv'
 import { SectionHeader } from './SectionHeader'
 
 export function Education() {
   return (
-    <section
-      id="formacion"
-      className="mx-auto max-w-5xl px-6 py-16 scroll-mt-20 border-t border-slate-900"
-    >
+    <section id="formacion" className="relative mx-auto max-w-6xl scroll-mt-24 px-6 py-24 md:py-32">
       <SectionHeader
-        icon={<GraduationCap className="h-5 w-5" />}
-        title="Formación"
+        index="03"
+        eyebrow="Formación"
+        title="Lo que he"
+        accent="estudiado"
         subtitle="Estudios universitarios y formación técnica en desarrollo de software, IA y datos."
       />
 
-      <div className="space-y-4">
-        {education.map((item) => (
-          <article
-            key={`${item.degree}-${item.period}`}
-            className="rounded-xl border border-slate-800/80 bg-slate-900/40 p-6 transition-colors hover:border-slate-700"
-          >
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <h3 className="text-lg font-semibold text-slate-100">
-                    {item.degree}
-                  </h3>
-                  {item.level && (
-                    <span className="rounded-md border border-slate-800 bg-slate-950/70 px-2 py-0.5 text-xs font-medium text-slate-400">
-                      {item.level}
+      <div className="grid gap-5 md:grid-cols-2">
+        {education.map((item, i) => {
+          const ongoing = item.period.includes('Actualidad')
+          return (
+            <article
+              key={`${item.degree}-${item.period}`}
+              className={`reveal card flex flex-col p-6 sm:p-7 ${ongoing ? 'md:col-span-2' : ''}`}
+              style={{ '--delay': `${(i % 2) * 90}ms` } as CSSProperties}
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <span className="font-mono text-xs text-fg-subtle">{item.period}</span>
+                <div className="flex items-center gap-1.5">
+                  {ongoing && (
+                    <span className="chip !border-emerald-500/30 !bg-emerald-500/10 !text-emerald-600 dark:!text-emerald-400">
+                      <span className="h-1.5 w-1.5 rounded-full bg-current" />
+                      En curso
                     </span>
                   )}
+                  {item.level && <span className="chip">{item.level}</span>}
                 </div>
-                <p className="mt-1 text-sm font-medium text-sky-400">
-                  {item.institution}
-                </p>
               </div>
 
-              <span className="inline-flex items-center gap-1.5 text-xs text-slate-400 shrink-0">
-                <Calendar className="h-3.5 w-3.5" />
-                {item.period}
-              </span>
-            </div>
+              <h3
+                className={`mt-5 font-semibold tracking-tight text-fg ${ongoing ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl'}`}
+              >
+                {item.degree}
+              </h3>
+              <p className="mt-1 font-serif text-lg italic text-accent">{item.institution}</p>
 
-            {item.details && (
-              <p className="mt-3 text-sm leading-relaxed text-slate-400">
-                {item.details}
-              </p>
-            )}
-          </article>
-        ))}
+              {item.details && (
+                <p className={`mt-4 leading-relaxed text-fg-muted ${ongoing ? 'max-w-3xl' : 'text-sm'}`}>
+                  {item.details}
+                </p>
+              )}
+            </article>
+          )
+        })}
       </div>
 
-      <div className="mt-8 rounded-xl border border-slate-800/80 bg-slate-900/40 p-6">
-        <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-200 mb-4">
-          <Languages className="h-4 w-4 text-sky-400" />
-          <h3>Idiomas</h3>
+      <div className="reveal card mt-5 flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7">
+        <div className="flex items-center gap-3">
+          <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent-soft text-accent">
+            <Languages className="h-5 w-5" />
+          </span>
+          <h3 className="text-lg font-semibold tracking-tight text-fg">Idiomas</h3>
         </div>
-
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-2 sm:flex sm:gap-3">
           {languages.map((lang) => (
-            <div
+            <li
               key={lang.name}
-              className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/60 px-4 py-3"
+              className="flex items-center justify-between gap-6 rounded-xl border border-line bg-surface-strong px-4 py-2.5"
             >
-              <span className="text-sm font-medium text-slate-200">
-                {lang.name}
-              </span>
-              <span className="rounded-md bg-sky-500/10 px-2.5 py-0.5 text-xs font-medium text-sky-400">
-                {lang.level}
-              </span>
-            </div>
+              <span className="text-sm font-medium text-fg">{lang.name}</span>
+              <span className="font-mono text-xs text-accent">{lang.level}</span>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )

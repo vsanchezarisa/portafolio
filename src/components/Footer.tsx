@@ -1,68 +1,73 @@
-import { Download, Mail } from 'lucide-react'
+import { ArrowDownToLine, ArrowUpRight, Check, Copy } from 'lucide-react'
 import { personalInfo } from '../data/cv'
+import { useCopy } from '../lib/effects'
 import { Github, Linkedin } from './BrandIcons'
 
-export function Footer() {
-  const currentYear = new Date().getFullYear()
+export function Contact() {
+  const { copied, copy } = useCopy(personalInfo.email)
 
   return (
-    <footer className="border-t border-slate-900 bg-slate-950">
-      <div className="mx-auto max-w-5xl px-6 py-12">
-        <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-          <div className="text-center sm:text-left">
-            <p className="text-base font-semibold text-slate-100">
-              {personalInfo.name}
-            </p>
-            <p className="mt-1 text-sm text-slate-400">
-              Abierto a oportunidades en desarrollo de software y ciencia de datos.
-            </p>
-          </div>
+    <section id="contacto" className="relative mx-auto max-w-6xl scroll-mt-24 px-6 py-24 md:py-32">
+      <div className="reveal card overflow-hidden px-6 py-14 text-center sm:px-12 sm:py-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-0 -z-10 h-48 w-[32rem] max-w-full -translate-x-1/2 -translate-y-2/3 rounded-full opacity-35 blur-3xl dark:opacity-25"
+          style={{ background: 'linear-gradient(90deg, var(--accent), var(--accent-2))' }}
+        />
+        <p className="eyebrow">
+          <span className="text-accent">05</span> — Contacto
+        </p>
+        <h2 className="mx-auto mt-5 max-w-3xl text-4xl font-semibold tracking-tight text-fg sm:text-6xl">
+          ¿Construimos algo <span className="font-serif font-normal italic text-gradient pr-1">juntos</span>?
+        </h2>
+        <p className="mx-auto mt-5 max-w-xl text-fg-muted">
+          Abierto a oportunidades en desarrollo de software y ciencia de datos. Escríbeme y te respondo lo antes posible.
+        </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={personalInfo.github}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub"
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-300 hover:border-slate-700 hover:text-slate-100 transition-colors"
-            >
-              <Github className="h-4 w-4" />
-              GitHub
-            </a>
+        <button
+          type="button"
+          onClick={copy}
+          className="group mx-auto mt-10 flex cursor-pointer items-center gap-3 rounded-full border border-line-strong bg-surface-strong py-2 pl-5 pr-2 text-left transition-colors hover:border-accent/50"
+          aria-live="polite"
+        >
+          <span className="font-mono text-sm text-fg sm:text-base">{personalInfo.email}</span>
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-fg text-bg transition-transform group-hover:scale-105">
+            {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+          </span>
+        </button>
+        <p className="mt-2 h-4 text-xs text-fg-subtle">{copied ? 'Copiado al portapapeles' : ''}</p>
 
-            <a
-              href={personalInfo.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-300 hover:border-slate-700 hover:text-slate-100 transition-colors"
-            >
-              <Linkedin className="h-4 w-4" />
-              LinkedIn
-            </a>
-
-            <a
-              href={`mailto:${personalInfo.email}`}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-300 hover:border-slate-700 hover:text-slate-100 transition-colors"
-            >
-              <Mail className="h-4 w-4" />
-              Email
-            </a>
-
-            <a
-              href={personalInfo.cvPath}
-              download
-              className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-3.5 py-2 text-xs font-medium text-slate-950 hover:bg-sky-400 transition-colors"
-            >
-              <Download className="h-4 w-4" />
-              CV
-            </a>
-          </div>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost group">
+            <Linkedin className="h-4 w-4" />
+            LinkedIn
+            <ArrowUpRight className="h-3.5 w-3.5 text-fg-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+          <a href={personalInfo.github} target="_blank" rel="noreferrer" className="btn btn-ghost group">
+            <Github className="h-4 w-4" />
+            GitHub
+            <ArrowUpRight className="h-3.5 w-3.5 text-fg-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+          <a href={personalInfo.cvPath} download className="btn btn-primary">
+            <ArrowDownToLine className="h-4 w-4" />
+            Descargar CV
+          </a>
         </div>
+      </div>
+    </section>
+  )
+}
 
-        <div className="mt-8 border-t border-slate-900 pt-6 text-center text-xs text-slate-500">
-          © {currentYear} {personalInfo.shortName}. Construido con React, TypeScript y Tailwind CSS.
-        </div>
+const year = new Date().getFullYear()
+
+export function Footer() {
+  return (
+    <footer className="relative mx-auto max-w-6xl px-6 pb-10">
+      <div className="flex flex-col items-center justify-between gap-3 border-t border-line pt-8 text-xs text-fg-subtle sm:flex-row">
+        <p>
+          © {year} {personalInfo.name}
+        </p>
+        <p className="font-mono">React · TypeScript · Tailwind · three.js</p>
       </div>
     </footer>
   )

@@ -1,76 +1,73 @@
-import { Briefcase, Calendar, MapPin } from 'lucide-react'
+import type { CSSProperties } from 'react'
+import { MapPin } from 'lucide-react'
 import { experience } from '../data/cv'
 import { SectionHeader } from './SectionHeader'
 
 export function Experience() {
   return (
-    <section
-      id="experiencia"
-      className="mx-auto max-w-5xl px-6 py-16 scroll-mt-20 border-t border-slate-900"
-    >
+    <section id="experiencia" className="relative mx-auto max-w-6xl scroll-mt-24 px-6 py-24 md:py-32">
       <SectionHeader
-        icon={<Briefcase className="h-5 w-5" />}
-        title="Experiencia laboral"
+        index="01"
+        eyebrow="Experiencia"
+        title="Dónde he"
+        accent="trabajado"
         subtitle="Trayectoria en desarrollo web, comercio electrónico y soporte de sistemas."
       />
 
-      <div className="relative space-y-8 border-l border-slate-800 pl-6 sm:pl-8">
-        {experience.map((job, index) => (
-          <article
-            key={`${job.company}-${job.period}`}
-            className="relative rounded-xl border border-slate-800/80 bg-slate-900/40 p-6 transition-colors hover:border-slate-700"
-          >
+      <ol className="relative">
+        {/* línea de tiempo */}
+        <span
+          aria-hidden="true"
+          className="absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-accent via-line-strong to-transparent md:left-[calc(13rem+7px)]"
+        />
 
+        {experience.map((job, index) => (
+          <li
+            key={`${job.company}-${job.period}`}
+            className="reveal relative grid gap-4 pb-12 pl-8 last:pb-0 md:grid-cols-[13rem_1fr] md:gap-10 md:pl-0"
+            style={{ '--delay': `${index * 90}ms` } as CSSProperties}
+          >
             <span
-              className={`absolute -left-[31px] sm:-left-[39px] top-7 h-3 w-3 rounded-full border-2 border-slate-950 ${
-                index === 0 ? 'bg-sky-400 ring-4 ring-sky-400/20' : 'bg-slate-600'
+              aria-hidden="true"
+              className={`absolute left-0 top-1.5 h-[15px] w-[15px] rounded-full border-2 border-bg md:left-[13rem] ${
+                index === 0 ? 'bg-accent shadow-[0_0_0_5px_var(--accent-soft)]' : 'bg-line-strong'
               }`}
             />
 
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <h3 className="text-lg font-semibold text-slate-100">
-                  {job.role}
-                </h3>
-                <p className="text-sm font-medium text-sky-400">
-                  {job.company}
-                </p>
-              </div>
-
-              <div className="flex flex-wrap gap-3 text-xs text-slate-400 sm:text-right">
-                <span className="inline-flex items-center gap-1">
-                  <Calendar className="h-3.5 w-3.5" />
-                  {job.period}
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <MapPin className="h-3.5 w-3.5" />
-                  {job.location}
-                </span>
-              </div>
+            <div className="md:pr-10 md:pt-0.5 md:text-right">
+              <p className="font-mono text-xs font-medium text-fg">{job.period}</p>
+              <p className="mt-1 inline-flex items-center gap-1 text-xs text-fg-subtle">
+                <MapPin className="h-3 w-3" />
+                {job.location}
+              </p>
             </div>
 
-            <ul className="mt-4 space-y-2 text-sm leading-relaxed text-slate-300">
-              {job.highlights.map((point) => (
-                <li key={point} className="flex gap-2.5">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400/80" />
-                  <span>{point}</span>
-                </li>
-              ))}
-            </ul>
+            <article className="card p-6 sm:p-7 md:ml-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-xl font-semibold tracking-tight text-fg">{job.role}</h3>
+                <p className="font-serif text-lg italic text-accent">{job.company}</p>
+              </div>
 
-            <div className="mt-5 flex flex-wrap gap-2">
-              {job.tech.map((item) => (
-                <span
-                  key={item}
-                  className="rounded-md border border-slate-800 bg-slate-950/70 px-2.5 py-1 text-xs font-medium text-slate-300"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </article>
+              <ul className="mt-5 space-y-3 text-[0.94rem] leading-relaxed text-fg-muted">
+                {job.highlights.map((point) => (
+                  <li key={point} className="flex gap-3">
+                    <span className="mt-[0.6rem] h-1 w-3 shrink-0 rounded-full bg-accent/60" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-6 flex flex-wrap gap-1.5">
+                {job.tech.map((item) => (
+                  <span key={item} className="chip">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </article>
+          </li>
         ))}
-      </div>
+      </ol>
     </section>
   )
 }
