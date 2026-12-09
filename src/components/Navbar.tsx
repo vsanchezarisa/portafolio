@@ -1,89 +1,115 @@
-import { useState } from 'react'
-import { Download, Menu, X } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowDownToLine, Menu, X } from 'lucide-react'
 import { personalInfo } from '../data/cv'
+import { useActiveSection } from '../lib/effects'
+import { ThemeSwitcher } from './ThemeSwitcher'
 
 const navLinks = [
-  { label: 'Experiencia', href: '#experiencia' },
-  { label: 'Proyectos', href: '#proyectos' },
-  { label: 'Formación', href: '#formacion' },
-  { label: 'Stack', href: '#stack' },
+  { label: 'Experiencia', id: 'experiencia' },
+  { label: 'Proyectos', id: 'proyectos' },
+  { label: 'Formación', id: 'formacion' },
+  { label: 'Stack', id: 'stack' },
+  { label: 'Contacto', id: 'contacto' },
 ]
+const sectionIds = navLinks.map((l) => l.id)
+
+const initials = personalInfo.shortName
+  .split(' ')
+  .map((w) => w[0])
+  .join('')
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const active = useActiveSection(sectionIds)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
-      <nav className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
-        <a
-          href="#"
-          className="text-base font-semibold tracking-tight text-slate-100 hover:text-sky-400 transition-colors"
-        >
-          {personalInfo.shortName}
-          <span className="text-sky-400">.</span>
+    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+      <nav
+        className={`mx-auto flex max-w-6xl items-center justify-between rounded-full border py-2 pl-2 pr-2 transition-all duration-500 ${
+          scrolled
+            ? 'border-line bg-surface-strong shadow-[var(--shadow)] backdrop-blur-xl'
+            : 'border-transparent bg-transparent'
+        }`}
+      >
+        <a href="#top" className="group flex items-center gap-2.5 rounded-full pr-3" aria-label="Inicio">
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-fg font-mono text-xs font-semibold tracking-tight text-bg transition-transform duration-300 group-hover:rotate-[-8deg]">
+            {initials}
+          </span>
+          <span className="hidden text-sm font-semibold tracking-tight text-fg sm:block">
+            {personalInfo.shortName}
+          </span>
         </a>
 
-        <ul className="hidden md:flex items-center gap-8 text-sm text-slate-400">
+        <ul className="hidden items-center gap-1 lg:flex">
+          {navLinks.map((link) => {
+            const isActive = active === link.id
+            return (
+              <li key={link.id}>
+                <a
+                  href={`#${link.id}`}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`relative rounded-full px-3.5 py-2 text-sm transition-colors ${
+                    isActive ? 'bg-accent-soft text-fg' : 'text-fg-muted hover:text-fg'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+
+        <div className="flex items-center gap-2">
+          <ThemeSwitcher />
+          <a href={personalInfo.cvPath} download className="btn btn-primary hidden !py-2.5 sm:inline-flex">
+            <ArrowDownToLine className="h-4 w-4" />
+            CV
+          </a>
+          <button
+            type="button"
+            onClick={() => setMenuOpen((o) => !o)}
+            className="grid h-9 w-9 cursor-pointer place-items-center rounded-full border border-line bg-surface-strong text-fg lg:hidden"
+            aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+      </nav>
+
+      <div
+        className={`mx-auto mt-2 max-w-6xl overflow-hidden rounded-3xl border border-line bg-surface-strong shadow-[var(--shadow)] backdrop-blur-xl transition-all duration-300 lg:hidden ${
+          menuOpen ? 'max-h-96 opacity-100' : 'pointer-events-none max-h-0 opacity-0'
+        }`}
+      >
+        <ul className="flex flex-col p-2">
           {navLinks.map((link) => (
-            <li key={link.href}>
+            <li key={link.id}>
               <a
-                href={link.href}
-                className="hover:text-slate-100 transition-colors"
+                href={`#${link.id}`}
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-between rounded-2xl px-4 py-3 text-sm text-fg hover:bg-accent-soft"
               >
                 {link.label}
               </a>
             </li>
           ))}
+          <li className="p-2 sm:hidden">
+            <a href={personalInfo.cvPath} download className="btn btn-primary w-full">
+              <ArrowDownToLine className="h-4 w-4" />
+              Descargar CV
+            </a>
+          </li>
         </ul>
-
-        <div className="hidden md:block">
-          <a
-            href={personalInfo.cvPath}
-            download
-            className="inline-flex items-center gap-2 rounded-lg bg-sky-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-sky-400 transition-colors"
-          >
-            <Download className="h-4 w-4" />
-            Descargar CV
-          </a>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden rounded-lg p-2 text-slate-400 hover:bg-slate-900 hover:text-slate-100"
-          aria-label="Abrir menú"
-        >
-          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </nav>
-
-      {menuOpen && (
-        <div className="md:hidden border-t border-slate-800 bg-slate-950 px-6 py-4">
-          <ul className="flex flex-col gap-4 text-sm text-slate-300">
-            {navLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="block py-1 hover:text-sky-400"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-            <li className="pt-2 border-t border-slate-800">
-              <a
-                href={personalInfo.cvPath}
-                download
-                className="inline-flex items-center gap-2 text-sky-400 font-medium"
-              >
-                <Download className="h-4 w-4" />
-                Descargar CV
-              </a>
-            </li>
-          </ul>
-        </div>
-      )}
+      </div>
     </header>
   )
 }

@@ -11,7 +11,9 @@
       content="Portafolio de Valentín Sánchez Arisa. Desarrollador de software y analista de datos especializado en desarrollo web, aplicaciones multiplataforma, Machine Learning e IA."
     />
     <meta name="author" content="Valentín Sánchez Arisa" />
-    <meta name="theme-color" content="#020617" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f6f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#06070c" media="(prefers-color-scheme: dark)" />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
@@ -23,6 +25,20 @@
       property="og:description"
       content="Experiencia en desarrollo web y aplicaciones multiplataforma, combinada con modelos predictivos y análisis de datos."
     />
+
+    <!-- Aplica el tema antes del primer pintado para evitar parpadeos -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme')
+          var system = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          document.documentElement.dataset.theme =
+            saved === 'light' || saved === 'dark' ? saved : system
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

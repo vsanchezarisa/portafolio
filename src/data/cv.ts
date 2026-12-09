@@ -15,14 +15,19 @@ export interface ProjectItem {
   githubUrl?: string
   demoUrl?: string
   image?: string
+  /** Pasos del flujo del proyecto, para el diagrama de la tarjeta destacada */
+  pipeline?: string[]
 }
 
 export interface EducationItem {
   degree: string
+  /** Nombre corto para el gráfico de la ruta de aprendizaje */
+  short: string
   institution: string
   period: string
   level?: string
   details?: string
+  topics?: string[]
 }
 
 export interface SkillGroup {
@@ -33,6 +38,8 @@ export interface SkillGroup {
 export interface LanguageItem {
   name: string
   level: string
+  /** Bandera a mostrar (ver components/Flag.tsx) */
+  flag: 'ca' | 'es' | 'gb'
 }
 
 export const personalInfo = {
@@ -83,48 +90,57 @@ export const projects: ProjectItem[] = [
       'Combina modelos de Machine Learning (XGBoost) con Modelos de Lenguaje Locales (Gemma 2) para predecir comportamientos, automatizar el análisis de datos y generar respuestas personalizadas sin depender de APIs de pago.',
     tech: ['Python', 'XGBoost', 'Gemma 2 (LLM Local)', 'Machine Learning', 'Análisis de Datos'],
     githubUrl: 'https://github.com/vsanchezarisa/XaubetIntelligence',
-  }
+    pipeline: ['Base de datos', 'XGBoost', 'Gemma 2 local', 'Respuestas personalizadas'],
+  },
 ]
 
 export const education: EducationItem[] = [
   {
     degree: 'Grado en Ciencia de Datos',
+    short: 'Ciencia de Datos',
     institution: 'Universidad Europea de Valencia',
     period: 'Sep 2026 - Actualidad',
     level: 'Nivel MEC: 6',
     details:
       'Estadística, álgebra lineal, análisis avanzado de datos y diseño y entrenamiento de modelos predictivos de Machine Learning e IA.',
+    topics: ['Estadística', 'Álgebra lineal', 'Análisis avanzado de datos', 'Modelos predictivos', 'Machine Learning e IA'],
   },
   {
     degree: 'Curso de Especialización en IA y Big Data',
+    short: 'IA & Big Data',
     institution: 'Institut Sa Palomera, Blanes',
     period: 'Sep 2025 - May 2026',
     level: 'Nivel MEC: 5',
     details:
       'Machine Learning, procesos ETL, bases de datos SQL y NoSQL, programación aplicada con Python, cloud computing y automatización.',
+    topics: ['Machine Learning', 'Procesos ETL', 'SQL y NoSQL', 'Python', 'Cloud computing', 'Automatización'],
   },
   {
     degree: 'CFGS Desarrollo de Aplicaciones Multiplataforma (DAM)',
+    short: 'DAM',
     institution: 'Escola Pia Santa Anna, Mataró',
     period: 'Sep 2023 - Jun 2025',
     level: 'Nivel MEC: 5',
     details:
       'Programación orientada a objetos (Java), desarrollo web y backend (JavaScript, PHP), bases de datos y control de versiones con Git.',
+    topics: ['POO con Java', 'Desarrollo web', 'Backend (JavaScript, PHP)', 'Bases de datos', 'Git'],
   },
-{
+  {
     degree: 'CFGM Sistemas Microinformáticos y Redes (SMR)',
+    short: 'SMR',
     level: 'Nivel MEC: 4',
     institution: 'Escola Freta, Calella',
     period: 'Sep 2021 - Jun 2023',
     details:
       'Administración de sistemas operativos (Windows y Linux), redes locales, servicios en red, seguridad informática básica y soporte de hardware.',
+    topics: ['Windows y Linux', 'Redes locales', 'Servicios en red', 'Seguridad informática', 'Hardware'],
   },
 ]
 
 export const languages: LanguageItem[] = [
-  { name: 'Catalán', level: 'Nativo' },
-  { name: 'Castellano', level: 'Nativo' },
-  { name: 'Inglés', level: 'B2' },
+  { name: 'Catalán', level: 'Nativo', flag: 'ca' },
+  { name: 'Castellano', level: 'Nativo', flag: 'es' },
+  { name: 'Inglés', level: 'B2', flag: 'gb' },
 ]
 
 export const skillGroups: SkillGroup[] = [
