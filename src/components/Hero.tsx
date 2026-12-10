@@ -121,7 +121,7 @@ export function Hero() {
           >
             <div className="relative overflow-hidden rounded-[0.9rem]">
               <img
-                src="/fotoPerfil.jpg"
+                src="/fotoPerfil.png"
                 alt={`Foto de ${personalInfo.name}`}
                 className="aspect-[4/4.3] w-full object-cover"
                 loading="eager"
