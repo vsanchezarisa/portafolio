@@ -106,8 +106,8 @@ export const education: EducationItem[] = [
     topics: ['Estadística', 'Álgebra lineal', 'Análisis avanzado de datos', 'Modelos predictivos', 'Machine Learning e IA'],
   },
   {
-    degree: 'Curso de Especialización en IA y Big Data',
-    short: 'IA & Big Data',
+    degree: 'Curso de Especialización en IA y Big Data (IA & BD)',
+    short: 'IA & BD',
     institution: 'Institut Sa Palomera, Blanes',
     period: 'Sep 2025 - May 2026',
     level: 'Nivel MEC: 5',
